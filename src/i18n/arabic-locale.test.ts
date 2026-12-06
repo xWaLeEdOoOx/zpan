@@ -24,6 +24,7 @@ const LATIN_EXEMPTIONS = new Set([
   'settings.billing.comparison.business',
   'settings.billing.bound.planPro',
   'admin.overview.analyticsBadge',
+  'common.proBadge',
   'admin.nav.auth',
   'admin.licenseRibbon.pro',
   'admin.licenseRibbon.business',
@@ -44,6 +45,9 @@ const LATIN_EXEMPTIONS = new Set([
   'admin.auth.smtpUserPlaceholder',
   'admin.imageDomains.cloudflare',
   'admin.imageDomains.routingModeWorker',
+  'settings.apiKeys.type.stremthru',
+  'settings.apiKeys.typeStremThru',
+  'teams.tabStremThru',
   'admin.analytics.label.webdav_download',
 ])
 
