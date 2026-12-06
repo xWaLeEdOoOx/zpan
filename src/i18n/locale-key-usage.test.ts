@@ -46,7 +46,10 @@ for (const file of files) {
     if (!raw.includes('${')) continue
     templateFamilies.push({
       prefix: raw.split('${')[0],
-      suffix: raw.includes('}') ? raw.split('}').slice(1).join('') : '',
+      // The suffix is the literal after the LAST interpolation: templates may
+      // contain several `${...}` segments (e.g. `styleLevels.${option}.${level}`),
+      // and only the text after the final `}` can end a real key.
+      suffix: raw.includes('}') ? raw.slice(raw.lastIndexOf('}') + 1) : '',
       where: file.replace(SRC, ''),
     })
   }
