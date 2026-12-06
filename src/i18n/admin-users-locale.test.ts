@@ -73,9 +73,6 @@ const INTERPOLATED_KEYS: Record<string, string[]> = {
   'admin.users.deleteConfirm': ['{{name}}'],
   'admin.users.batchDeleteConfirm': ['{{count}}'],
   'admin.users.batchDeleted': ['{{count}}'],
-  'admin.users.pageInfo': ['{{page}}', '{{total}}'],
-  'admin.users.pageSizeOption': ['{{count}}'],
-  'admin.users.inviteDialogDescription': ['{{count}}'],
 }
 
 describe('admin.users locale keys — presence', () => {
