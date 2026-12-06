@@ -13,7 +13,10 @@ type Locale = {
   label: string
   signIn: string
   signInWithEmail: string
-  signInSubtitle: string
+  // #802 rebuilt the auth pages: the card heading is auth.signInTitle with the
+  // site name interpolated, and auth.defaultTagline replaced the old subtitle.
+  signInTitle: string
+  tagline: string
   emailOrUsername: string
   filesNav: string
   settingsNav: string
@@ -26,7 +29,8 @@ const LOCALES: Locale[] = [
     label: 'English',
     signIn: 'Sign In',
     signInWithEmail: 'Sign in with email',
-    signInSubtitle: 'Sign in to your account',
+    signInTitle: 'Sign in to ZPan',
+    tagline: 'Your files and shares, on your own storage',
     emailOrUsername: 'Email or Username',
     filesNav: 'My Files',
     settingsNav: 'Settings',
@@ -37,7 +41,8 @@ const LOCALES: Locale[] = [
     label: '中文',
     signIn: '登录',
     signInWithEmail: '使用邮箱登录',
-    signInSubtitle: '登录到您的账户',
+    signInTitle: '登录 ZPan',
+    tagline: '你的文件与分享，存放在你自己的存储上',
     emailOrUsername: '邮箱或用户名',
     filesNav: '我的文件',
     settingsNav: '设置',
@@ -48,7 +53,8 @@ const LOCALES: Locale[] = [
     label: 'العربية',
     signIn: 'تسجيل الدخول',
     signInWithEmail: 'تسجيل الدخول بالبريد الإلكتروني',
-    signInSubtitle: 'سجّل الدخول إلى حسابك',
+    signInTitle: 'تسجيل الدخول إلى ZPan',
+    tagline: 'ملفاتك ومشاركاتك على تخزينك الخاص',
     emailOrUsername: 'البريد الإلكتروني أو اسم المستخدم',
     filesNav: 'ملفاتي',
     settingsNav: 'الإعدادات',
@@ -91,9 +97,12 @@ test.describe('Locale rendering', () => {
       await persistLocale(page, locale.code)
       await page.goto('/sign-in')
 
-      await expect(page.getByText(locale.signInSubtitle)).toBeVisible()
-      // #622 puts the shared language menu on the sign-in page, so the active
-      // language is readable before a visitor authenticates.
+      // #802 rebuilt the auth card: the heading carries the site name and the
+      // tagline replaced the old subtitle.
+      await expect(page.getByRole('heading', { level: 1, name: locale.signInTitle })).toBeVisible()
+      await expect(page.getByText(locale.tagline)).toBeVisible()
+      // #667 puts the language and theme controls in a banner on every auth page,
+      // so the active language is readable before a visitor authenticates.
       await expect(page.getByRole('button', { name: `${locale.languageLabel}: ${locale.label}` })).toBeVisible()
       await expandSignInForm(page, locale)
       await expect(page.getByLabel(locale.emailOrUsername)).toBeVisible()
@@ -136,13 +145,13 @@ test.describe('Locale rendering', () => {
 
     // The page re-renders in Arabic at once, so the button's own label is Arabic
     // and the trigger has to be found by its new accessible name.
-    await expect(page.getByText(ARABIC.signInSubtitle)).toBeVisible()
+    await expect(page.getByText(ARABIC.tagline)).toBeVisible()
     const arabicTrigger = page.getByRole('button', { name: ARABIC.label })
     await expect(arabicTrigger).toContainText(ARABIC.label)
 
     // The language detector caches the choice in localStorage, so it survives a reload.
     await page.reload()
-    await expect(page.getByText(ARABIC.signInSubtitle)).toBeVisible()
+    await expect(page.getByText(ARABIC.tagline)).toBeVisible()
     await expect(arabicTrigger).toContainText(ARABIC.label)
     expect(await page.evaluate(() => window.localStorage.getItem('i18nextLng'))).toBe('ar')
 
